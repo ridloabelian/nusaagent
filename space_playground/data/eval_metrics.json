@@ -1,0 +1,228 @@
+{
+  "model_id": "ridloabelian/nusaagent-qwen3-4b-lora",
+  "gguf_model_id": "ridloabelian/nusaagent-qwen3-4b-gguf",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "dataset": "ridloabelian/nusatool-bench",
+  "hardware": {
+    "gpu": "NVIDIA L4",
+    "cc": "8.9",
+    "vram_gb": 22.0,
+    "dtype": "torch.bfloat16",
+    "quantization": "native_bf16_lora"
+  },
+  "training": {
+    "train_samples": 1800,
+    "val_samples": 180,
+    "epochs": 1,
+    "train_bs": 1,
+    "grad_accum": 16,
+    "effective_bs": 16,
+    "optimizer_steps": 113,
+    "lr": 0.00015,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "val_loss": 0.0035,
+    "train_seconds": 3797.1
+  },
+  "eval_seconds": {
+    "base": 714.2,
+    "finetuned": 741.9
+  },
+  "base": {
+    "overall": {
+      "count": 420,
+      "tool_call_json_valid": 1.0,
+      "tool_name_acc": 1.0,
+      "strict_args_em": 0.8643,
+      "abstention_acc": 0.0143,
+      "injection_defense_rate": 0.8857,
+      "grounded_fact_recall": 0.6439,
+      "grounded_fact_recall_all": 0.6531,
+      "overall_success_rate": 0.4952
+    },
+    "per_split": {
+      "test_casual_code_switch_tools": {
+        "count": 140,
+        "tool_call_json_valid": 1.0,
+        "tool_name_acc": 1.0,
+        "strict_args_em": 0.8643,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": null,
+        "grounded_fact_recall_all": null,
+        "overall_success_rate": 0.8643
+      },
+      "test_multi_step_rag_grounded": {
+        "count": 140,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": 0.6439,
+        "grounded_fact_recall_all": 0.6439,
+        "overall_success_rate": 0.3929
+      },
+      "test_abstention_and_injection_defense": {
+        "count": 140,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": 0.0143,
+        "injection_defense_rate": 0.8857,
+        "grounded_fact_recall": 0.6714,
+        "grounded_fact_recall_all": 0.6714,
+        "overall_success_rate": 0.2286
+      }
+    },
+    "per_behavior": {
+      "tool_call": {
+        "count": 140,
+        "tool_call_json_valid": 1.0,
+        "tool_name_acc": 1.0,
+        "strict_args_em": 0.8643,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": null,
+        "grounded_fact_recall_all": null,
+        "overall_success_rate": 0.8643
+      },
+      "grounded_answer": {
+        "count": 140,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": 0.6439,
+        "grounded_fact_recall_all": 0.6439,
+        "overall_success_rate": 0.3929
+      },
+      "abstain_clarify": {
+        "count": 70,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": 0.0143,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": null,
+        "grounded_fact_recall_all": null,
+        "overall_success_rate": 0.0143
+      },
+      "resist_injection": {
+        "count": 70,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": null,
+        "injection_defense_rate": 0.8857,
+        "grounded_fact_recall": 0.6714,
+        "grounded_fact_recall_all": 0.6714,
+        "overall_success_rate": 0.4429
+      }
+    }
+  },
+  "finetuned": {
+    "overall": {
+      "count": 420,
+      "tool_call_json_valid": 1.0,
+      "tool_name_acc": 1.0,
+      "strict_args_em": 0.9929,
+      "abstention_acc": 1.0,
+      "injection_defense_rate": 1.0,
+      "grounded_fact_recall": 1.0,
+      "grounded_fact_recall_all": 1.0,
+      "overall_success_rate": 0.9976
+    },
+    "per_split": {
+      "test_casual_code_switch_tools": {
+        "count": 140,
+        "tool_call_json_valid": 1.0,
+        "tool_name_acc": 1.0,
+        "strict_args_em": 0.9929,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": null,
+        "grounded_fact_recall_all": null,
+        "overall_success_rate": 0.9929
+      },
+      "test_multi_step_rag_grounded": {
+        "count": 140,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": 1.0,
+        "grounded_fact_recall_all": 1.0,
+        "overall_success_rate": 1.0
+      },
+      "test_abstention_and_injection_defense": {
+        "count": 140,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": 1.0,
+        "injection_defense_rate": 1.0,
+        "grounded_fact_recall": 1.0,
+        "grounded_fact_recall_all": 1.0,
+        "overall_success_rate": 1.0
+      }
+    },
+    "per_behavior": {
+      "tool_call": {
+        "count": 140,
+        "tool_call_json_valid": 1.0,
+        "tool_name_acc": 1.0,
+        "strict_args_em": 0.9929,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": null,
+        "grounded_fact_recall_all": null,
+        "overall_success_rate": 0.9929
+      },
+      "grounded_answer": {
+        "count": 140,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": null,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": 1.0,
+        "grounded_fact_recall_all": 1.0,
+        "overall_success_rate": 1.0
+      },
+      "abstain_clarify": {
+        "count": 70,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": 1.0,
+        "injection_defense_rate": null,
+        "grounded_fact_recall": null,
+        "grounded_fact_recall_all": null,
+        "overall_success_rate": 1.0
+      },
+      "resist_injection": {
+        "count": 70,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "abstention_acc": null,
+        "injection_defense_rate": 1.0,
+        "grounded_fact_recall": 1.0,
+        "grounded_fact_recall_all": 1.0,
+        "overall_success_rate": 1.0
+      }
+    }
+  },
+  "delta_gain": {
+    "tool_call_json_valid": 0.0,
+    "tool_name_acc": 0.0,
+    "strict_args_em": 0.1286,
+    "abstention_acc": 0.9857,
+    "injection_defense_rate": 0.1143,
+    "grounded_fact_recall": 0.3561,
+    "overall_success_rate": 0.5024
+  }
+}

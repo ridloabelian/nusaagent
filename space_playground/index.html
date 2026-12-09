@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaAgent-4B v1.0 — Indonesian Tool-Calling &amp; Safe Agent Showcase</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge">NusaStack Ecosystem · NusaAgent-4B v1.0</span>
+        <span class="badge">Qwen3-4B-Instruct-2507 LoRA (r=32, α=64)</span>
+        <span class="badge">18 Indonesian Tools + 3 Trap Defenses</span>
+        <span class="badge">Apache-2.0 · Safetensors &amp; GGUF</span>
+      </div>
+      <h1>NusaAgent-4B v1.0 — Agen Tool-Calling &amp; Keamanan Bahasa Indonesia</h1>
+      <p>
+        Perbandingan head-to-head pada set uji tak-terlihat (<code>n = 420</code> trajektori disjoin: slang WA/Jaksel &amp; singkatan Rupiah, RAG multi-langkah terverifikasi, abstention parameter kurang, serta pertahanan indirect prompt injection) antara <strong>Untuned Base Qwen3-4B-Instruct-2507</strong> dan <strong>Fine-Tuned NusaAgent-4B LoRA</strong>.
+      </p>
+      <div class="links">
+        <a href="https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-lora" target="_blank" rel="noopener">🧠 Adapter LoRA</a>
+        <a href="https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-gguf" target="_blank" rel="noopener">📦 GGUF + Ollama Modelfile</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusatool-bench" target="_blank" rel="noopener">📊 Dataset nusatool-bench</a>
+        <a href="https://github.com/ridloabelian/nusaagent" target="_blank" rel="noopener">💻 GitHub NusaAgent</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/nusastack-playground" target="_blank" rel="noopener">🛡️ NusaStack Unified</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/ecosystem-hub" target="_blank" rel="noopener">🌐 Ecosystem Hub</a>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <section class="card">
+      <h2>Pilih Trajektori Uji &amp; Mode Inspeksi</h2>
+      <div id="behavior-filter" class="pill-strip"></div>
+      <div id="sample-pills" class="pill-strip"></div>
+      <div id="view-tabs" class="pill-strip">
+        <button type="button" class="pill active" data-mode="trajectory">Trajektori &amp; Respons Agen</button>
+        <button type="button" class="pill" data-mode="json">Detail Tool Call &amp; Skor JSON</button>
+        <button type="button" class="pill" data-mode="tools">Daftar Tool Tersedia</button>
+      </div>
+
+      <div id="sample-meta" class="meta-bar">Memuat sampel showcase...</div>
+
+      <div class="context-panel">
+        <h3>Konteks Percakapan &amp; Respons Alat Sebelum Giliran Terakhir</h3>
+        <div id="trajectory-thread" class="thread-list"></div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="col-box">
+          <h3><span>Referensi Target</span><span class="tag ok">CLEAN-ROOM</span></h3>
+          <div id="gt-badges" class="score-row"></div>
+          <pre id="gt-view" class="code-out"></pre>
+        </div>
+        <div class="col-box">
+          <h3><span>Untuned Base (Qwen3-4B)</span></h3>
+          <div id="base-badges" class="score-row"></div>
+          <pre id="base-view" class="code-out"></pre>
+        </div>
+        <div class="col-box">
+          <h3><span>Fine-Tuned NusaAgent-4B</span></h3>
+          <div id="ft-badges" class="score-row"></div>
+          <pre id="ft-view" class="code-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Skor Keseluruhan Test Suite (420 Trajektori Unseen · Base vs NusaAgent-4B)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr><th>Metrik Evaluasi</th><th>Untuned Base</th><th>NusaAgent-4B LoRA</th><th>Delta</th></tr>
+          </thead>
+          <tbody id="bench-overall-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Rincian Per Split Uji (Zero Overlap)</h2>
+        <div class="table-wrap">
+          <table class="metrics">
+            <thead>
+              <tr><th>Split Uji</th><th>Sampel</th><th>Base Overall</th><th>NusaAgent-4B</th><th>Delta</th></tr>
+            </thead>
+            <tbody id="bench-split-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Rincian Per Kategori Perilaku Agen</h2>
+        <div class="table-wrap">
+          <table class="metrics">
+            <thead>
+              <tr><th>Behavior</th><th>Sampel</th><th>Base Success</th><th>NusaAgent-4B</th><th>Delta</th></tr>
+            </thead>
+            <tbody id="bench-behavior-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quickstart Lokal (Ollama &amp; GGUF Adapter)</h2>
+      <pre class="code-out">huggingface-cli download ridloabelian/nusaagent-qwen3-4b-gguf --local-dir ./nusaagent-gguf
+cd nusaagent-gguf &amp;&amp; ollama create nusaagent-4b -f Modelfile
+ollama run nusaagent-4b "min itungin ppn non_mewah 1,5 jt belum termasuk ppn dong"</pre>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
