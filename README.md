@@ -1,5 +1,6 @@
 # NusaAgent-4B v1.0 (`ridloabelian/nusaagent-qwen3-4b-lora`)
 
+[![CI](https://github.com/ridloabelian/nusaagent/actions/workflows/ci.yml/badge.svg)](https://github.com/ridloabelian/nusaagent/actions/workflows/ci.yml)
 [![Dataset](https://img.shields.io/badge/HF%20Dataset-ridloabelian%2Fnusatool--bench-blue)](https://huggingface.co/datasets/ridloabelian/nusatool-bench)
 [![Model LoRA](https://img.shields.io/badge/HF%20LoRA-ridloabelian%2Fnusaagent--qwen3--4b--lora-green)](https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-lora)
 [![Model GGUF](https://img.shields.io/badge/HF%20GGUF-ridloabelian%2Fnusaagent--qwen3--4b--gguf-teal)](https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-gguf)
@@ -39,7 +40,19 @@ Dilatih di **NVIDIA L4 (22 GB VRAM, `native_bf16_lora`, `torch.bfloat16`)**, `1`
 - `scripts/build_dataset.py` — Generator clean-room & ekspor Parquet `nusatool-bench`
 - `colab_jobs/phase1_nusaagent_qwen3_4b.py` — Pipeline training `native_bf16_lora` / `4bit_nf4_qlora` & konversi GGUF
 - `space_playground/` — UI perbandingan head-to-head Untuned Base vs NusaAgent-4B (`n = 420`)
+- `tests/` — Suite unit test skema tool, parser IDR & audit dataset offline (`test_nusaagent.py`)
 - `logs/nusaagent_training.ipynb` — Notebook rekaman training & evaluasi NVIDIA L4
+
+## Pengujian Lokal & Ekosistem NusaStack
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m pytest -v
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 scripts/build_dataset.py --audit-only
+```
+
+- **Core SDK (`nusastack>=2.1.0`):** [`ridloabelian/nusastack`](https://github.com/ridloabelian/nusastack) (`pip install "nusastack>=2.1.0"`)
+- **Starter Kit & UMKM Bot:** [`ridloabelian/nusastack-starter-kit`](https://github.com/ridloabelian/nusastack-starter-kit)
+- **Ollama Standalone 1-Klik:** `ollama run hf.co/ridloabelian/nusaagent-qwen3-4b-gguf:Q4_K_M`
 
 ## Lisensi
 **Apache-2.0**

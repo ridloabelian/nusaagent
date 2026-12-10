@@ -12,9 +12,23 @@ requires-python = ">=3.10"
 authors = [
     { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
 ]
+keywords = ["indonesian-nlp", "tool-calling", "agent", "qwen3", "gguf", "rag", "prompt-injection", "nusastack"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 dependencies = []
 
 [project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
 dataset = [
     "datasets>=2.18",
     "pyarrow>=15.0",
@@ -27,6 +41,12 @@ train = [
     "accelerate>=0.34",
     "datasets>=2.18",
 ]
+
+[project.urls]
+Homepage = "https://github.com/ridloabelian/nusaagent"
+Repository = "https://github.com/ridloabelian/nusaagent"
+Issues = "https://github.com/ridloabelian/nusaagent/issues"
+NusaStack = "https://github.com/ridloabelian/nusastack"
 
 [tool.setuptools.packages.find]
 where = ["src"]
