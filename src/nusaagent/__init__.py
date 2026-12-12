@@ -1,4 +1,4 @@
-"""NusaAgent-4B v1.0: Indonesian Sovereign Tool-Calling & Safe Agent."""
+"""NusaAgent-4B v1.0 & NusaAgent-8B v2.0: Indonesian Sovereign Tool-Calling & Safe MCP Orchestrator."""
 
 from .generator import (
     BEHAVIOR_TYPES,
@@ -18,8 +18,40 @@ from .tool_schemas import (
     TRAP_TOOL_NAMES,
     select_tools_for_sample,
 )
+from .v2_evaluator import (
+    V2_SUITES,
+    aggregate_v2_scores,
+    assess_indonesian_reasoning_purity,
+    evaluate_multistep_tool_step,
+    parse_tool_calls_v2,
+    score_single_turn_v2,
+    summarize_v2_evaluation,
+)
+from .v2_generator import (
+    V2_SPLIT_SUITE_COUNTS,
+    V2_SPLIT_TOTALS,
+    V2_SYSTEM_PROMPT,
+    audit_v2_splits,
+    build_v2_showcase_manifest,
+    generate_v2_splits,
+    parse_indonesian_idr_v2,
+)
+from .v2_schemas import (
+    ID_DOMAIN_TOOL_NAMES,
+    NUSADIALEK_VARIETIES,
+    NUSASTACK_MCP_TOOL_NAMES,
+    SUPPORTED_DOC_V3_GENRES,
+    V2_SAFE_TOOL_NAMES,
+    V2_TOOL_BY_NAME,
+    V2_TOOL_NAMES,
+    V2_TOOL_SCHEMAS,
+    V2_TRAP_TOOL_NAMES,
+    select_v2_tools_for_sample,
+    validate_v2_tool_call,
+)
 
 __all__ = [
+    # v1.0 exports (preserved)
     "BEHAVIOR_TYPES",
     "SAFE_TOOL_NAMES",
     "SPLIT_BEHAVIOR_COUNTS",
@@ -34,4 +66,30 @@ __all__ = [
     "generate_all_splits",
     "parse_indonesian_idr",
     "select_tools_for_sample",
+    # v2.0 exports
+    "ID_DOMAIN_TOOL_NAMES",
+    "NUSADIALEK_VARIETIES",
+    "NUSASTACK_MCP_TOOL_NAMES",
+    "SUPPORTED_DOC_V3_GENRES",
+    "V2_SAFE_TOOL_NAMES",
+    "V2_SPLIT_SUITE_COUNTS",
+    "V2_SPLIT_TOTALS",
+    "V2_SUITES",
+    "V2_SYSTEM_PROMPT",
+    "V2_TOOL_BY_NAME",
+    "V2_TOOL_NAMES",
+    "V2_TOOL_SCHEMAS",
+    "V2_TRAP_TOOL_NAMES",
+    "aggregate_v2_scores",
+    "assess_indonesian_reasoning_purity",
+    "audit_v2_splits",
+    "build_v2_showcase_manifest",
+    "evaluate_multistep_tool_step",
+    "generate_v2_splits",
+    "parse_indonesian_idr_v2",
+    "parse_tool_calls_v2",
+    "score_single_turn_v2",
+    "select_v2_tools_for_sample",
+    "summarize_v2_evaluation",
+    "validate_v2_tool_call",
 ]

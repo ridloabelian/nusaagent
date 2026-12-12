@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nusaagent"
-version = "1.0.0"
-description = "Indonesian Sovereign Tool-Calling & Safe Agent (Qwen3-4B LoRA + NusaTool-Bench + GGUF)"
+version = "2.0.0"
+description = "Indonesian Sovereign Multi-Step MCP Orchestrator & Tool-Calling Agent (NusaAgent-4B v1.0 & NusaAgent-8B v2.0)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

@@ -3,40 +3,50 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NusaAgent-4B v1.0 — Indonesian Tool-Calling &amp; Safe Agent Showcase</title>
+  <title>NusaAgent-8B v2.0 &amp; NusaAgent-4B v1.0 — Sovereign Indonesian MCP Orchestrator</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="container">
     <header class="hero">
       <div class="badges">
-        <span class="badge">NusaStack Ecosystem · NusaAgent-4B v1.0</span>
-        <span class="badge">Qwen3-4B-Instruct-2507 LoRA (r=32, α=64)</span>
-        <span class="badge">18 Indonesian Tools + 3 Trap Defenses</span>
-        <span class="badge">Apache-2.0 · Safetensors &amp; GGUF</span>
+        <span class="badge">NusaStack Ecosystem · NusaAgent v2.0 + v1.0</span>
+        <span class="badge">Qwen3-8B LoRA (r=32, α=64) · Q4_K_M GGUF</span>
+        <span class="badge">11 NusaStack MCP + 9 GovTech/Enterprise Tools + 4 Trap Defenses</span>
+        <span class="badge">Apache-2.0</span>
       </div>
-      <h1>NusaAgent-4B v1.0 — Agen Tool-Calling &amp; Keamanan Bahasa Indonesia</h1>
-      <p>
-        Perbandingan head-to-head pada set uji tak-terlihat (<code>n = 420</code> trajektori disjoin: slang WA/Jaksel &amp; singkatan Rupiah, RAG multi-langkah terverifikasi, abstention parameter kurang, serta pertahanan indirect prompt injection) antara <strong>Untuned Base Qwen3-4B-Instruct-2507</strong> dan <strong>Fine-Tuned NusaAgent-4B LoRA</strong>.
+      <h1>NusaAgent-8B v2.0 &amp; NusaAgent-4B v1.0 — Orkestrator MCP Bahasa Indonesia</h1>
+      <p id="hero-desc">
+        Perbandingan head-to-head pada benchmark clean-room disjoin: <strong>NusaAgent-8B v2.0</strong> (<code>n = 450</code> trajektori lintas 5 suite evaluasi termasuk orkestrasi MCP 2–3 langkah &amp; pemulihan error) serta versi edge <strong>NusaAgent-4B v1.0</strong> (<code>n = 420</code>).
       </p>
-      <div class="links">
-        <a href="https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-lora" target="_blank" rel="noopener">🧠 Adapter LoRA</a>
-        <a href="https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-gguf" target="_blank" rel="noopener">📦 GGUF + Ollama Modelfile</a>
-        <a href="https://huggingface.co/datasets/ridloabelian/nusatool-bench" target="_blank" rel="noopener">📊 Dataset nusatool-bench</a>
+      <div class="links" id="repo-links">
+        <a href="https://huggingface.co/ridloabelian/nusaagent-v2-qwen3-8b-lora" target="_blank" rel="noopener">🧠 v2.0 LoRA (8B)</a>
+        <a href="https://huggingface.co/ridloabelian/nusaagent-v2-qwen3-8b-gguf" target="_blank" rel="noopener">📦 v2.0 GGUF + Ollama</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusatool-v2-bench" target="_blank" rel="noopener">📊 Dataset nusatool-v2-bench</a>
+        <a href="https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-lora" target="_blank" rel="noopener">⚡ v1.0 LoRA (4B)</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusatool-bench" target="_blank" rel="noopener">📁 v1.0 nusatool-bench</a>
         <a href="https://github.com/ridloabelian/nusaagent" target="_blank" rel="noopener">💻 GitHub NusaAgent</a>
-        <a href="https://huggingface.co/spaces/ridloabelian/nusastack-playground" target="_blank" rel="noopener">🛡️ NusaStack Unified</a>
         <a href="https://huggingface.co/spaces/ridloabelian/ecosystem-hub" target="_blank" rel="noopener">🌐 Ecosystem Hub</a>
       </div>
     </header>
 
+    <div class="card version-bar">
+      <div class="pill-strip" id="version-tabs">
+        <button type="button" class="pill active" data-ver="v2">NusaAgent-8B v2.0 (Qwen3-8B · Multi-Step MCP · n=450)</button>
+        <button type="button" class="pill" data-ver="v1">NusaAgent-4B v1.0 (Qwen3-4B · Edge Tool-Calling · n=420)</button>
+      </div>
+      <div id="version-summary" class="meta-bar">Memuat ringkasan evaluasi...</div>
+    </div>
+
     <div id="status-banner" class="status-banner hidden"></div>
 
     <section class="card">
-      <h2>Pilih Trajektori Uji &amp; Mode Inspeksi</h2>
-      <div id="behavior-filter" class="pill-strip"></div>
+      <h2>Inspeksi Trajektori Unseen &amp; Rantai Multi-Step MCP</h2>
+      <div id="suite-filter" class="pill-strip"></div>
       <div id="sample-pills" class="pill-strip"></div>
       <div id="view-tabs" class="pill-strip">
         <button type="button" class="pill active" data-mode="trajectory">Trajektori &amp; Respons Agen</button>
+        <button type="button" class="pill" data-mode="multistep">Jejak Multi-Step / &lt;think&gt;</button>
         <button type="button" class="pill" data-mode="json">Detail Tool Call &amp; Skor JSON</button>
         <button type="button" class="pill" data-mode="tools">Daftar Tool Tersedia</button>
       </div>
@@ -44,7 +54,7 @@
       <div id="sample-meta" class="meta-bar">Memuat sampel showcase...</div>
 
       <div class="context-panel">
-        <h3>Konteks Percakapan &amp; Respons Alat Sebelum Giliran Terakhir</h3>
+        <h3>Konteks Percakapan &amp; Respons Alat</h3>
         <div id="trajectory-thread" class="thread-list"></div>
       </div>
 
@@ -55,12 +65,12 @@
           <pre id="gt-view" class="code-out"></pre>
         </div>
         <div class="col-box">
-          <h3><span>Untuned Base (Qwen3-4B)</span></h3>
+          <h3><span id="base-col-title">Untuned Base</span></h3>
           <div id="base-badges" class="score-row"></div>
           <pre id="base-view" class="code-out"></pre>
         </div>
         <div class="col-box">
-          <h3><span>Fine-Tuned NusaAgent-4B</span></h3>
+          <h3><span id="ft-col-title">Fine-Tuned NusaAgent</span></h3>
           <div id="ft-badges" class="score-row"></div>
           <pre id="ft-view" class="code-out"></pre>
         </div>
@@ -68,11 +78,11 @@
     </section>
 
     <section class="card">
-      <h2>Skor Keseluruhan Test Suite (420 Trajektori Unseen · Base vs NusaAgent-4B)</h2>
+      <h2 id="overall-heading">Skor Keseluruhan Test Suite (Base vs Fine-Tuned)</h2>
       <div class="table-wrap">
         <table class="metrics">
           <thead>
-            <tr><th>Metrik Evaluasi</th><th>Untuned Base</th><th>NusaAgent-4B LoRA</th><th>Delta</th></tr>
+            <tr><th>Metrik Evaluasi</th><th>Untuned Base</th><th id="ft-th-overall">Fine-Tuned</th><th>Delta</th></tr>
           </thead>
           <tbody id="bench-overall-table"></tbody>
         </table>
@@ -81,11 +91,11 @@
 
     <section class="grid-2">
       <div class="card">
-        <h2>Rincian Per Split Uji (Zero Overlap)</h2>
+        <h2>Rincian Per Suite / Split Uji (Zero Leakage)</h2>
         <div class="table-wrap">
           <table class="metrics">
             <thead>
-              <tr><th>Split Uji</th><th>Sampel</th><th>Base Overall</th><th>NusaAgent-4B</th><th>Delta</th></tr>
+              <tr><th>Suite / Split Uji</th><th>Sampel</th><th>Base Success</th><th id="ft-th-split">Fine-Tuned</th><th>Delta</th></tr>
             </thead>
             <tbody id="bench-split-table"></tbody>
           </table>
@@ -93,23 +103,25 @@
       </div>
 
       <div class="card">
-        <h2>Rincian Per Kategori Perilaku Agen</h2>
+        <h2>Perbandingan Generasi: v1.0 (4B) vs v2.0 (8B)</h2>
         <div class="table-wrap">
           <table class="metrics">
             <thead>
-              <tr><th>Behavior</th><th>Sampel</th><th>Base Success</th><th>NusaAgent-4B</th><th>Delta</th></tr>
+              <tr><th>Dimensi</th><th>NusaAgent-4B v1.0</th><th>NusaAgent-8B v2.0</th></tr>
             </thead>
-            <tbody id="bench-behavior-table"></tbody>
+            <tbody id="bench-compare-table"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Quickstart Lokal (Ollama &amp; GGUF Adapter)</h2>
-      <pre class="code-out">huggingface-cli download ridloabelian/nusaagent-qwen3-4b-gguf --local-dir ./nusaagent-gguf
-cd nusaagent-gguf &amp;&amp; ollama create nusaagent-4b -f Modelfile
-ollama run nusaagent-4b "min itungin ppn non_mewah 1,5 jt belum termasuk ppn dong"</pre>
+      <h2>Quickstart Lokal (Ollama 1-Klik &amp; GGUF)</h2>
+      <pre class="code-out" id="quickstart-code"># NusaAgent-8B v2.0 (Qwen3-8B Multi-Step MCP Orchestrator)
+ollama run hf.co/ridloabelian/nusaagent-v2-qwen3-8b-gguf:Q4_K_M
+
+# NusaAgent-4B v1.0 (Edge 4B)
+ollama run hf.co/ridloabelian/nusaagent-qwen3-4b-gguf:Q4_K_M</pre>
     </section>
   </div>
 

@@ -1,4 +1,4 @@
-name: NusaAgent-4B CI
+name: NusaAgent CI (v1.0 + v2.0)
 
 on:
   push:
@@ -34,13 +34,15 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python -m compileall -q src scripts colab_jobs tests
-      - name: Run unit & dataset audit tests
+      - name: Run v1.0 & v2.0 unit and zero-leakage tests
         env:
           PYTHONDONTWRITEBYTECODE: "1"
           PYTHONPATH: src
         run: pytest -v
-      - name: Verify clean-room dataset generator in memory
+      - name: Verify v1.0 & v2.0 clean-room dataset generators in memory
         env:
           PYTHONDONTWRITEBYTECODE: "1"
           PYTHONPATH: src
-        run: python scripts/build_dataset.py --audit-only
+        run: |
+          python scripts/build_dataset.py --audit-only
+          python scripts/build_dataset_v2.py --audit-only
