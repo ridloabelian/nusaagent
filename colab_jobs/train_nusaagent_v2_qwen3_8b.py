@@ -1072,13 +1072,22 @@ def run_pipeline(args: argparse.Namespace) -> None:
     vram_gb = round(torch.cuda.get_device_properties(0).total_memory / (1024**3), 1)
     use_bf16 = cc_major >= 8 and torch.cuda.is_bf16_supported()
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
-    use_native_bf16_lora = vram_gb >= 20 and use_bf16
+    use_native_bf16_lora = vram_gb >= 35 and use_bf16
     quant_mode = "native_bf16_lora" if use_native_bf16_lora else "4bit_nf4_qlora"
+
+    if not use_native_bf16_lora:
+        try:
+            import bitsandbytes  # noqa: F401
+        except ImportError:
+            print("[env] Installing bitsandbytes for 4bit_nf4_qlora...", flush=True)
+            run_cmd([sys.executable, "-m", "pip", "install", "-q", "bitsandbytes"])
 
     if vram_gb >= 70:
         train_bs, grad_accum, eval_bs = 4, 4, 24
     elif vram_gb >= 35:
         train_bs, grad_accum, eval_bs = 2, 8, 16
+    elif vram_gb >= 20:
+        train_bs, grad_accum, eval_bs = 2, 8, 12
     else:
         train_bs, grad_accum, eval_bs = 1, 16, 8
 
@@ -1116,6 +1125,8 @@ def run_pipeline(args: argparse.Namespace) -> None:
             token=tok,
         )
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+        if hasattr(model, "enable_input_require_grads"):
+            model.enable_input_require_grads()
 
     lora_cfg = LoraConfig(
         r=32,
@@ -1146,20 +1157,36 @@ def run_pipeline(args: argparse.Namespace) -> None:
             raise RuntimeError(f"Masking check failed at train_ds[{s_idx}]: {sup_dec[:200]!r}")
     print("[sanity] Assistant-only <think>+<tool_call>/answer mask verified across 15 samples.", flush=True)
 
-    # 3. Mandatory 2-batch smoke test (<60s)
+    # 3. Mandatory 2-batch smoke test on longest sequences (<60s) with OOM fallback on train_bs
     t_smoke = time.time()
     _set_train_mode(model)
+    longest_indices = sorted(
+        range(len(train_ds)),
+        key=lambda idx: len(train_ds.items[idx]["input_ids"]),
+        reverse=True,
+    )
     s_loss = 0.0
-    for b_idx in range(2):
-        s_items = [train_ds[2 * b_idx], train_ds[2 * b_idx + 1]]
-        s_batch = {k: v.to(model.device) for k, v in collate_sft_batch(s_items, tokenizer.pad_token_id).items()}
-        with torch.amp.autocast("cuda", dtype=compute_dtype):
-            s_out = model(**s_batch)
-        s_loss = float(s_out.loss.item())
-        if not math.isfinite(s_loss):
-            raise RuntimeError(f"Smoke batch {b_idx} produced non-finite loss: {s_loss}")
-        s_out.loss.backward()
-        model.zero_grad(set_to_none=True)
+    while True:
+        try:
+            for b_idx in range(2):
+                s_items = [train_ds[longest_indices[train_bs * b_idx + k]] for k in range(train_bs)]
+                s_batch = {k: v.to(model.device) for k, v in collate_sft_batch(s_items, tokenizer.pad_token_id).items()}
+                with torch.amp.autocast("cuda", dtype=compute_dtype):
+                    s_out = model(**s_batch)
+                s_loss = float(s_out.loss.item())
+                if not math.isfinite(s_loss):
+                    raise RuntimeError(f"Smoke batch {b_idx} produced non-finite loss: {s_loss}")
+                s_out.loss.backward()
+                model.zero_grad(set_to_none=True)
+            break
+        except torch.cuda.OutOfMemoryError:
+            model.zero_grad(set_to_none=True)
+            torch.cuda.empty_cache()
+            if train_bs <= 1:
+                raise
+            train_bs = 1
+            grad_accum = 16
+            print("[smoke] OOM on longest sequences at train_bs=2 -> falling back to train_bs=1, grad_accum=16", flush=True)
 
     _set_eval_mode(model)
     orig_side = tokenizer.padding_side
