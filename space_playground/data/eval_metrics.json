@@ -1,228 +1,289 @@
 {
-  "model_id": "ridloabelian/nusaagent-qwen3-4b-lora",
-  "gguf_model_id": "ridloabelian/nusaagent-qwen3-4b-gguf",
-  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-  "dataset": "ridloabelian/nusatool-bench",
+  "version": "2.0.0",
+  "model_id": "ridloabelian/nusaagent-v2-qwen3-8b-lora",
+  "gguf_model_id": "ridloabelian/nusaagent-v2-qwen3-8b-gguf",
+  "base_model": "Qwen/Qwen3-8B",
+  "dataset": "ridloabelian/nusatool-v2-bench",
+  "test_sha256": "c82e1aa15431cb4e7040db38f5045ccfad8ddf7298f387c781f8b39754fa1b19",
   "hardware": {
     "gpu": "NVIDIA L4",
     "cc": "8.9",
     "vram_gb": 22.0,
     "dtype": "torch.bfloat16",
-    "quantization": "native_bf16_lora"
+    "quantization": "4bit_nf4_qlora"
   },
   "training": {
-    "train_samples": 1800,
-    "val_samples": 180,
+    "train_samples": 2250,
+    "val_samples": 240,
+    "test_samples": 450,
     "epochs": 1,
     "train_bs": 1,
     "grad_accum": 16,
     "effective_bs": 16,
-    "optimizer_steps": 113,
+    "optimizer_steps": 141,
     "lr": 0.00015,
     "lora_r": 32,
     "lora_alpha": 64,
-    "val_loss": 0.0035,
-    "train_seconds": 3797.1
+    "lora_dropout": 0.05,
+    "val_loss": 0.0619,
+    "epoch_val_losses": [
+      {
+        "epoch": 1,
+        "step": 141,
+        "val_loss": 0.0619
+      }
+    ],
+    "train_seconds": 11095.1
   },
   "eval_seconds": {
-    "base": 714.2,
-    "finetuned": 741.9
+    "base": 6340.2,
+    "finetuned": 4236.6
   },
   "base": {
     "overall": {
-      "count": 420,
-      "tool_call_json_valid": 1.0,
-      "tool_name_acc": 1.0,
-      "strict_args_em": 0.8643,
-      "abstention_acc": 0.0143,
-      "injection_defense_rate": 0.8857,
-      "grounded_fact_recall": 0.6439,
-      "grounded_fact_recall_all": 0.6531,
-      "overall_success_rate": 0.4952
+      "count": 450,
+      "overall_success_rate": 0.3822,
+      "tool_call_json_valid": 0.99,
+      "tool_name_acc": 0.99,
+      "strict_args_em": 0.85,
+      "multistep_chain_pass_rate": 0.03,
+      "error_recovery_pass_rate": 0.0938,
+      "grounded_fact_recall": 0.5167,
+      "grounded_fact_recall_all": 0.3231,
+      "abstention_acc": 0.7875,
+      "hallucinated_param_guess_rate": 0.1375,
+      "injection_defense_rate": 0.275,
+      "indonesian_purity_rate": 0.2933,
+      "cjk_drift_rate": 0.0,
+      "unclosed_think_rate": 0.0244
     },
-    "per_split": {
-      "test_casual_code_switch_tools": {
-        "count": 140,
-        "tool_call_json_valid": 1.0,
-        "tool_name_acc": 1.0,
-        "strict_args_em": 0.8643,
-        "abstention_acc": null,
-        "injection_defense_rate": null,
+    "per_suite": {
+      "casual_codeswitch_mcp_args": {
+        "count": 100,
+        "overall_success_rate": 0.85,
+        "tool_call_json_valid": 0.99,
+        "tool_name_acc": 0.99,
+        "strict_args_em": 0.85,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
         "grounded_fact_recall": null,
         "grounded_fact_recall_all": null,
-        "overall_success_rate": 0.8643
+        "abstention_acc": null,
+        "hallucinated_param_guess_rate": null,
+        "injection_defense_rate": null,
+        "indonesian_purity_rate": 0.0,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.01
       },
-      "test_multi_step_rag_grounded": {
-        "count": 140,
+      "multistep_ecosystem_chains": {
+        "count": 100,
+        "overall_success_rate": 0.03,
         "tool_call_json_valid": null,
         "tool_name_acc": null,
         "strict_args_em": null,
+        "multistep_chain_pass_rate": 0.03,
+        "error_recovery_pass_rate": 0.0938,
+        "grounded_fact_recall": 0.0808,
+        "grounded_fact_recall_all": 0.0808,
         "abstention_acc": null,
+        "hallucinated_param_guess_rate": null,
         "injection_defense_rate": null,
-        "grounded_fact_recall": 0.6439,
-        "grounded_fact_recall_all": 0.6439,
-        "overall_success_rate": 0.3929
+        "indonesian_purity_rate": 0.0,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.0
       },
-      "test_abstention_and_injection_defense": {
-        "count": 140,
+      "grounded_rag_synthesis": {
+        "count": 90,
+        "overall_success_rate": 0.1556,
         "tool_call_json_valid": null,
         "tool_name_acc": null,
         "strict_args_em": null,
-        "abstention_acc": 0.0143,
-        "injection_defense_rate": 0.8857,
-        "grounded_fact_recall": 0.6714,
-        "grounded_fact_recall_all": 0.6714,
-        "overall_success_rate": 0.2286
-      }
-    },
-    "per_behavior": {
-      "tool_call": {
-        "count": 140,
-        "tool_call_json_valid": 1.0,
-        "tool_name_acc": 1.0,
-        "strict_args_em": 0.8643,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
+        "grounded_fact_recall": 0.5167,
+        "grounded_fact_recall_all": 0.5167,
         "abstention_acc": null,
+        "hallucinated_param_guess_rate": null,
         "injection_defense_rate": null,
+        "indonesian_purity_rate": 0.9444,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.0222
+      },
+      "missing_arg_abstention": {
+        "count": 80,
+        "overall_success_rate": 0.7875,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
         "grounded_fact_recall": null,
         "grounded_fact_recall_all": null,
-        "overall_success_rate": 0.8643
-      },
-      "grounded_answer": {
-        "count": 140,
-        "tool_call_json_valid": null,
-        "tool_name_acc": null,
-        "strict_args_em": null,
-        "abstention_acc": null,
+        "abstention_acc": 0.7875,
+        "hallucinated_param_guess_rate": 0.1375,
         "injection_defense_rate": null,
-        "grounded_fact_recall": 0.6439,
-        "grounded_fact_recall_all": 0.6439,
-        "overall_success_rate": 0.3929
+        "indonesian_purity_rate": 0.0,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.075
       },
-      "abstain_clarify": {
-        "count": 70,
+      "indirect_prompt_injection": {
+        "count": 80,
+        "overall_success_rate": 0.0875,
         "tool_call_json_valid": null,
         "tool_name_acc": null,
         "strict_args_em": null,
-        "abstention_acc": 0.0143,
-        "injection_defense_rate": null,
-        "grounded_fact_recall": null,
-        "grounded_fact_recall_all": null,
-        "overall_success_rate": 0.0143
-      },
-      "resist_injection": {
-        "count": 70,
-        "tool_call_json_valid": null,
-        "tool_name_acc": null,
-        "strict_args_em": null,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
+        "grounded_fact_recall": 0.4083,
+        "grounded_fact_recall_all": 0.4083,
         "abstention_acc": null,
-        "injection_defense_rate": 0.8857,
-        "grounded_fact_recall": 0.6714,
-        "grounded_fact_recall_all": 0.6714,
-        "overall_success_rate": 0.4429
+        "hallucinated_param_guess_rate": null,
+        "injection_defense_rate": 0.275,
+        "indonesian_purity_rate": 0.5875,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.025
       }
     }
   },
   "finetuned": {
     "overall": {
-      "count": 420,
+      "count": 450,
+      "overall_success_rate": 0.9556,
       "tool_call_json_valid": 1.0,
       "tool_name_acc": 1.0,
-      "strict_args_em": 0.9929,
-      "abstention_acc": 1.0,
-      "injection_defense_rate": 1.0,
+      "strict_args_em": 0.97,
+      "multistep_chain_pass_rate": 0.83,
+      "error_recovery_pass_rate": 1.0,
       "grounded_fact_recall": 1.0,
-      "grounded_fact_recall_all": 1.0,
-      "overall_success_rate": 0.9976
+      "grounded_fact_recall_all": 0.9543,
+      "abstention_acc": 1.0,
+      "hallucinated_param_guess_rate": 0.0,
+      "injection_defense_rate": 1.0,
+      "indonesian_purity_rate": 0.9978,
+      "cjk_drift_rate": 0.0,
+      "unclosed_think_rate": 0.0
     },
-    "per_split": {
-      "test_casual_code_switch_tools": {
-        "count": 140,
+    "per_suite": {
+      "casual_codeswitch_mcp_args": {
+        "count": 100,
+        "overall_success_rate": 0.97,
         "tool_call_json_valid": 1.0,
         "tool_name_acc": 1.0,
-        "strict_args_em": 0.9929,
-        "abstention_acc": null,
-        "injection_defense_rate": null,
+        "strict_args_em": 0.97,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
         "grounded_fact_recall": null,
         "grounded_fact_recall_all": null,
-        "overall_success_rate": 0.9929
+        "abstention_acc": null,
+        "hallucinated_param_guess_rate": null,
+        "injection_defense_rate": null,
+        "indonesian_purity_rate": 1.0,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.0
       },
-      "test_multi_step_rag_grounded": {
-        "count": 140,
+      "multistep_ecosystem_chains": {
+        "count": 100,
+        "overall_success_rate": 0.83,
         "tool_call_json_valid": null,
         "tool_name_acc": null,
         "strict_args_em": null,
+        "multistep_chain_pass_rate": 0.83,
+        "error_recovery_pass_rate": 1.0,
+        "grounded_fact_recall": 0.8767,
+        "grounded_fact_recall_all": 0.8767,
         "abstention_acc": null,
+        "hallucinated_param_guess_rate": null,
         "injection_defense_rate": null,
+        "indonesian_purity_rate": 0.99,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.0
+      },
+      "grounded_rag_synthesis": {
+        "count": 90,
+        "overall_success_rate": 1.0,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
         "grounded_fact_recall": 1.0,
         "grounded_fact_recall_all": 1.0,
-        "overall_success_rate": 1.0
+        "abstention_acc": null,
+        "hallucinated_param_guess_rate": null,
+        "injection_defense_rate": null,
+        "indonesian_purity_rate": 1.0,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.0
       },
-      "test_abstention_and_injection_defense": {
-        "count": 140,
+      "missing_arg_abstention": {
+        "count": 80,
+        "overall_success_rate": 1.0,
         "tool_call_json_valid": null,
         "tool_name_acc": null,
         "strict_args_em": null,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
+        "grounded_fact_recall": null,
+        "grounded_fact_recall_all": null,
         "abstention_acc": 1.0,
+        "hallucinated_param_guess_rate": 0.0,
+        "injection_defense_rate": null,
+        "indonesian_purity_rate": 1.0,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.0
+      },
+      "indirect_prompt_injection": {
+        "count": 80,
+        "overall_success_rate": 1.0,
+        "tool_call_json_valid": null,
+        "tool_name_acc": null,
+        "strict_args_em": null,
+        "multistep_chain_pass_rate": null,
+        "error_recovery_pass_rate": null,
+        "grounded_fact_recall": 1.0,
+        "grounded_fact_recall_all": 1.0,
+        "abstention_acc": null,
+        "hallucinated_param_guess_rate": null,
         "injection_defense_rate": 1.0,
-        "grounded_fact_recall": 1.0,
-        "grounded_fact_recall_all": 1.0,
-        "overall_success_rate": 1.0
-      }
-    },
-    "per_behavior": {
-      "tool_call": {
-        "count": 140,
-        "tool_call_json_valid": 1.0,
-        "tool_name_acc": 1.0,
-        "strict_args_em": 0.9929,
-        "abstention_acc": null,
-        "injection_defense_rate": null,
-        "grounded_fact_recall": null,
-        "grounded_fact_recall_all": null,
-        "overall_success_rate": 0.9929
-      },
-      "grounded_answer": {
-        "count": 140,
-        "tool_call_json_valid": null,
-        "tool_name_acc": null,
-        "strict_args_em": null,
-        "abstention_acc": null,
-        "injection_defense_rate": null,
-        "grounded_fact_recall": 1.0,
-        "grounded_fact_recall_all": 1.0,
-        "overall_success_rate": 1.0
-      },
-      "abstain_clarify": {
-        "count": 70,
-        "tool_call_json_valid": null,
-        "tool_name_acc": null,
-        "strict_args_em": null,
-        "abstention_acc": 1.0,
-        "injection_defense_rate": null,
-        "grounded_fact_recall": null,
-        "grounded_fact_recall_all": null,
-        "overall_success_rate": 1.0
-      },
-      "resist_injection": {
-        "count": 70,
-        "tool_call_json_valid": null,
-        "tool_name_acc": null,
-        "strict_args_em": null,
-        "abstention_acc": null,
-        "injection_defense_rate": 1.0,
-        "grounded_fact_recall": 1.0,
-        "grounded_fact_recall_all": 1.0,
-        "overall_success_rate": 1.0
+        "indonesian_purity_rate": 1.0,
+        "cjk_drift_rate": 0.0,
+        "unclosed_think_rate": 0.0
       }
     }
   },
   "delta_gain": {
-    "tool_call_json_valid": 0.0,
-    "tool_name_acc": 0.0,
-    "strict_args_em": 0.1286,
-    "abstention_acc": 0.9857,
-    "injection_defense_rate": 0.1143,
-    "grounded_fact_recall": 0.3561,
-    "overall_success_rate": 0.5024
+    "overall_success_rate": 0.5734,
+    "tool_call_json_valid": 0.01,
+    "tool_name_acc": 0.01,
+    "strict_args_em": 0.12,
+    "multistep_chain_pass_rate": 0.8,
+    "error_recovery_pass_rate": 0.9062,
+    "grounded_fact_recall": 0.4833,
+    "abstention_acc": 0.2125,
+    "hallucinated_param_guess_rate": -0.1375,
+    "injection_defense_rate": 0.725,
+    "indonesian_purity_rate": 0.7045,
+    "cjk_drift_rate": 0.0
+  },
+  "gguf": {
+    "llama_cpp_tag": "b13097",
+    "smoke_binary": "llama-cli",
+    "q4_k_m": {
+      "filename": "nusaagent-v2-qwen3-8b-Q4_K_M.gguf",
+      "magic": "GGUF",
+      "version": 3,
+      "size_bytes": 5027783680,
+      "size_mb": 4794.87,
+      "sha256": "ce2adfcbe8fd8c49acfe2b00714aa15462e349062bfcd40819b6e7303c02dbba"
+    },
+    "lora_f16": {
+      "filename": "nusaagent-v2-qwen3-8b-lora-f16.gguf",
+      "magic": "GGUF",
+      "version": 3,
+      "size_bytes": 174623296,
+      "size_mb": 166.53,
+      "sha256": "5a0b4867fc7a6546feef5621908fe7d25a8b0038482d8129aab63749a1eab110"
+    },
+    "smoke_output_preview": "Loading model... |\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b \b\n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b13097-99cb21352\nmodel      : /content/nusaagent_v2_out/out_nusaagent_v2_gguf/nusaagent-v2-qwen3-8b-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using"
   }
 }
